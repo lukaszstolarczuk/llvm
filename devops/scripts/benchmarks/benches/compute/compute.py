@@ -1662,6 +1662,21 @@ class UsmMemoryAllocation(ComputeBenchmark):
         )
 
     def name(self):
+        # This extra 'if' is to maintain the compatibility with old benchmark results;
+        #   if we re-write the history data we can remove it.
+        if (
+            self._runtime in (RUNTIMES.UR, RUNTIMES.LEVEL_ZERO, RUNTIMES.OFFLOAD)
+            and self._usm_memory_placement == "Device"
+            and self._size in (256, 256 * 1024)
+            and self._measure_mode == "Both"
+            and self._strategy == "Sync"
+            and self._disable_usm_allocator == 0
+        ):
+            return (
+                f"api_overhead_benchmark_{self._runtime.value} UsmMemoryAllocation "
+                f"usmMemoryPlacement:{self._usm_memory_placement} size:{self._size} "
+                f"measureMode:{self._measure_mode}"
+            )
         return (
             f"api_overhead_benchmark_{self._runtime.value} UsmMemoryAllocation usmMemoryPlacement:{self._usm_memory_placement} "
             f"size:{self._size} measureMode:{self._measure_mode} strategy:{self._strategy} "

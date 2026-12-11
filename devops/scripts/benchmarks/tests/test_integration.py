@@ -249,7 +249,7 @@ class TestE2E(unittest.TestCase):
     def test_usm_memory_allocation_ur(self):
         self._checkCase(
             "api_overhead_benchmark_ur UsmMemoryAllocation usmMemoryPlacement:Device size:256 "
-            "measureMode:Both strategy:Sync disableUsmAllocator:0",
+            "measureMode:Both",
             "UsmMemoryAllocation, measureMode Both, usmMemoryPlacement Device, size 256, disableUsmAllocator 0",
             {"UR", "micro", "latency", "memory"},
             "--test=UsmMemoryAllocation.*--strategy=Sync",
@@ -295,7 +295,7 @@ class TestE2E(unittest.TestCase):
     def test_usm_memory_allocation_ol(self):
         self._checkCase(
             "api_overhead_benchmark_ol UsmMemoryAllocation usmMemoryPlacement:Device size:256 "
-            "measureMode:Both strategy:Sync disableUsmAllocator:0",
+            "measureMode:Both",
             "UsmMemoryAllocation, measureMode Both, usmMemoryPlacement Device, size 256, disableUsmAllocator 0",
             {"OFFLOAD", "micro", "latency", "memory"},
             "api_overhead_benchmark_ol --test=UsmMemoryAllocation.*--strategy=Sync",
